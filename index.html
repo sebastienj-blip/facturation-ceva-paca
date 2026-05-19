@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facturation Électronique — CEVA PACA</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8f9fc;
+    --surface: #ffffff;
+    --surface2: #f1f3f8;
+    --border: #dde1ed;
+    --accent: #2655e8;
+    --accent2: #00a882;
+    --accent3: #e85a1e;
+    --text: #111827;
+    --muted: #6b7594;
+    --muted2: #4b5470;
+    --code-bg: #f6f8fa;
+    --code-border: #d0d7de;
+    --green: #00a882;
+    --orange: #e85a1e;
+    --red: #dc2626;
+    --yellow: #d97706;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(248, 249, 252, 0.95);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--accent2); }
+
+  .nav-tabs {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .nav-tab {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 0.4rem 1rem;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--muted2);
+    background: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .nav-tab:hover { color: var(--text); border-color: var(--border); }
+  .nav-tab.active {
+    background: var(--surface2);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* SECTIONS */
+  .section { display: none; padding-top: 60px; min-height: 100vh; }
+  .section.active { display: block; }
+
+  /* HERO BANNER */
+  .hero {
+    background: linear-gradient(135deg, #eef1fb 0%, #e4eaf8 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 4rem 3rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(38,85,232,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 2px;
+    background: var(--accent2);
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 .hl { color: var(--accent); }
+  .hero h1 .hl2 { color: var(--accent2); }
+
+  .hero-sub {
+    color: var(--muted2);
+    font-size: 1rem;
+    max-width: 600px;
+  }
+
+  /* CONTENT */
+  .content { max-width: 900px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .card:hover { border-color: #bbc3db; }
+
+  .card-number {
+    position: absolute;
+    top: 1.5rem; right: 1.5rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--border);
+    line-height: 1;
+  }
+
+  .card h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .card h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--accent2);
+    margin: 1.5rem 0 0.75rem;
+  }
+
+  .card p { color: var(--muted2); font-size: 0.95rem; margin-bottom: 0.75rem; }
+  .card p strong { color: var(--text); font-weight: 500; }
+
+  /* BADGES */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 500;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .badge-blue { background: rgba(38,85,232,0.1); color: var(--accent); border: 1px solid rgba(38,85,232,0.3); }
+  .badge-green { background: rgba(0,168,130,0.08); color: var(--accent2); border: 1px solid rgba(0,168,130,0.3); }
+  .badge-orange { background: rgba(232,90,30,0.09); color: var(--orange); border: 1px solid rgba(232,90,30,0.3); }
+  .badge-red { background: rgba(220,38,38,0.09); color: var(--red); border: 1px solid rgba(220,38,38,0.3); }
+  .badge-yellow { background: rgba(217,119,6,0.09); color: var(--yellow); border: 1px solid rgba(217,119,6,0.3); }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), var(--border));
+    border-radius: 2px;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+    padding-left: 1.5rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 0.35rem;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 3px rgba(59,110,255,0.2);
+  }
+
+  .timeline-item.done::before { background: var(--accent2); box-shadow: 0 0 0 3px rgba(0,229,180,0.2); }
+  .timeline-item.urgent::before { background: var(--orange); box-shadow: 0 0 0 3px rgba(255,107,53,0.2); }
+
+  .timeline-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    margin-bottom: 0.3rem;
+    text-transform: uppercase;
+  }
+
+  .timeline-item.done .timeline-date { color: var(--accent2); }
+  .timeline-item.urgent .timeline-date { color: var(--orange); }
+
+  .timeline-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-desc { color: var(--muted2); font-size: 0.88rem; }
+
+  /* CODE BLOCKS */
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 1.25rem 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+  }
+
+  .code-header {
+    background: #eaeef2;
+    border-bottom: 1px solid var(--code-border);
+    padding: 0.6rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .code-lang {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .code-copy {
+    background: none;
+    border: 1px solid var(--code-border);
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.04em;
+  }
+
+  .code-copy:hover { color: var(--text); border-color: var(--muted2); }
+
+  .code-body {
+    padding: 1.25rem 1.25rem;
+    overflow-x: auto;
+    line-height: 1.8;
+    white-space: pre;
+    color: #24292f;
+  }
+
+  /* Syntax highlighting */
+  .kw { color: #cf222e; }
+  .fn { color: #8250df; }
+  .str { color: #0a3069; }
+  .cmt { color: #6e7781; font-style: italic; }
+  .num { color: #0550ae; }
+  .var { color: #953800; }
+  .type { color: #116329; }
+  .punct { color: #8c959f; }
+
+  /* STEPS */
+  .steps { display: flex; flex-direction: column; gap: 0.75rem; }
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+  }
+
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--accent);
+    min-width: 28px;
+    line-height: 1.4;
+  }
+
+  .step-content h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+
+  .step-content p { font-size: 0.88rem; color: var(--muted2); margin: 0; }
+
+  /* TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.88rem;
+  }
+
+  th {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0.6rem 1rem;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+  }
+
+  td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted2);
+    vertical-align: top;
+  }
+
+  td strong { color: var(--text); font-weight: 500; }
+  tr:hover td { background: var(--surface2); }
+
+  /* GRID */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+
+  @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .mini-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+  }
+
+  .mini-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .mini-card p, .mini-card li {
+    font-size: 0.85rem;
+    color: var(--muted2);
+  }
+
+  .mini-card ul { padding-left: 1.1rem; }
+  .mini-card li { margin-bottom: 0.2rem; }
+
+  /* ALERT */
+  .alert {
+    display: flex;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    margin: 1.25rem 0;
+    font-size: 0.9rem;
+  }
+
+  .alert-orange {
+    background: rgba(232,90,30,0.07);
+    border: 1px solid rgba(232,90,30,0.3);
+    color: var(--muted2);
+  }
+
+  .alert-orange strong { color: var(--orange); }
+  .alert-blue {
+    background: rgba(38,85,232,0.06);
+    border: 1px solid rgba(38,85,232,0.25);
+    color: var(--muted2);
+  }
+  .alert-blue strong { color: var(--accent); }
+
+  .alert-green {
+    background: rgba(0,168,130,0.05);
+    border: 1px solid rgba(0,168,130,0.25);
+    color: var(--muted2);
+  }
+  .alert-green strong { color: var(--accent2); }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 2rem 0;
+  }
+
+  /* SCHEMA */
+  .schema {
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted2);
+    line-height: 2;
+    margin: 1.25rem 0;
+  }
+
+  .schema .box {
+    display: inline-block;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.35rem 0.9rem;
+    color: var(--text);
+  }
+
+  .schema .box-blue { border-color: var(--accent); color: var(--accent); }
+  .schema .box-green { border-color: var(--accent2); color: var(--accent2); }
+  .schema .box-orange { border-color: var(--orange); color: var(--orange); }
+  .schema .arrow { color: var(--muted); margin: 0 0.5rem; }
+
+  /* PHASE HEADER */
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2.5rem 0 1.25rem;
+  }
+
+  .phase-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.8rem;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 6px;
+    padding: 0.25rem 0.6rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .phase-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--text);
+  }
+
+  .phase-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--muted2);
+    padding: 0.6rem 0.75rem;
+    background: var(--surface2);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+
+  .checklist li::before {
+    content: '○';
+    color: var(--accent);
+    font-size: 0.85rem;
+    min-width: 16px;
+    margin-top: 0.05rem;
+  }
+
+  .checklist li strong { color: var(--text); font-weight: 500; }
+
+  /* FOOTER BADGE */
+  .footer-info {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">CEVA<span>.</span>factu</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('vulga')">01 — Vulgarisation</button>
+    <button class="nav-tab" onclick="showSection('roadmap')">02 — Feuille de route</button>
+    <button class="nav-tab" onclick="showSection('code')">03 — Plan Claude Code</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 1 — VULGARISATION
+═══════════════════════════════════════════════════════════ -->
+<div id="vulga" class="section active">
+  <div class="hero">
+    <div class="hero-tag">Section 01 — Comprendre</div>
+    <h1>La facturation électronique<br><span class="hl">expliquée simplement</span></h1>
+    <p class="hero-sub">Tout ce qu'il faut savoir pour comprendre la réforme, sans jargon inutile.</p>
+  </div>
+
+  <div class="content">
+
+    <div class="card">
+      <div class="card-number">01</div>
+      <h2>🧾 C'est quoi exactement ?</h2>
+      <p>Aujourd'hui, quand CEVA PACA envoie une facture à un client, vous exportez probablement un <strong>PDF et vous l'envoyez par email</strong>. Simple, rapide… mais bientôt interdit entre entreprises.</p>
+      <p>La facturation électronique, c'est une facture qui contient en plus du PDF lisible par l'humain, un <strong>fichier XML lisible par les machines</strong>. Ce fichier est structuré, signé, traçable — et il doit transiter par une plateforme agréée par l'État, pas directement par email.</p>
+
+      <div class="alert alert-blue">
+        <span>💡</span>
+        <div><strong>Analogie :</strong> Imaginez que l'État décide que tous les colis doivent passer par La Poste ou Chronopost, et qu'on ne peut plus les déposer directement dans la boîte aux lettres du voisin. La facture électronique, c'est la même logique : elle doit passer par un "bureau de poste agréé" (la plateforme) pour être valide.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">02</div>
+      <h2>🏗️ Les acteurs en jeu</h2>
+
+      <div class="schema">
+        <div><span class="box box-blue">Votre appli SAV</span> <span class="arrow">→ génère →</span> <span class="box">Facture Factur-X</span></div>
+        <div style="margin: 0.5rem 0">⬇</div>
+        <div><span class="box box-orange">Pennylane (PA)</span> <span class="arrow">→ transmet →</span> <span class="box box-green">PPF (État)</span></div>
+        <div style="margin: 0.5rem 0">⬇</div>
+        <div><span class="box">PA du client</span> <span class="arrow">→ reçoit →</span> <span class="box">Client B2B</span></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🏛️ PPF — Portail Public de Facturation</h4>
+          <p>La colonne vertébrale de l'État. C'est lui qui gère l'annuaire des entreprises et centralise les données fiscales. Vous n'interagissez pas avec lui directement.</p>
+        </div>
+        <div class="mini-card">
+          <h4>🔌 PA — Plateforme Agréée (ex-PDP)</h4>
+          <p>Votre intermédiaire privé (ex: Pennylane). Elle reçoit vos factures, les valide, les transmet au PPF et à la PA de votre client. Elle est immatriculée par l'État.</p>
+        </div>
+        <div class="mini-card">
+          <h4>📄 Factur-X</h4>
+          <p>Le format hybride imposé en France. Un seul fichier = un PDF lisible + un XML exploitable automatiquement par les logiciels comptables.</p>
+        </div>
+        <div class="mini-card">
+          <h4>📊 E-reporting</h4>
+          <p>En parallèle de la facture, vous devez transmettre automatiquement les données TVA à l'administration. C'est votre PA (Pennylane) qui s'en charge.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">03</div>
+      <h2>📅 Le calendrier — ce qui vous concerne</h2>
+      <p>CEVA PACA est une <strong>PME</strong>. Voici votre calendrier précis :</p>
+
+      <div class="timeline" style="margin-top: 1.5rem">
+        <div class="timeline-item urgent">
+          <div class="timeline-date">⚡ 1er septembre 2026 — dans 4 mois</div>
+          <div class="timeline-title">Obligation de RÉCEPTION</div>
+          <div class="timeline-desc">Toutes les entreprises, quelle que soit leur taille, doivent être capables de <strong>recevoir</strong> des factures électroniques. Vous devez avoir choisi votre PA (Pennylane) et l'avoir déclarée à l'annuaire national avant cette date.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">1er septembre 2027</div>
+          <div class="timeline-title">Obligation d'ÉMISSION</div>
+          <div class="timeline-desc">Les PME comme CEVA PACA devront <strong>émettre</strong> leurs factures B2B au format électronique via leur PA. C'est à cette date que votre appli SAV doit être prête à générer du Factur-X.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">En continu</div>
+          <div class="timeline-title">E-reporting TVA</div>
+          <div class="timeline-desc">Transmission automatique des données de transaction à la DGFiP à chaque échéance. Géré par Pennylane une fois configuré.</div>
+        </div>
+      </div>
+
+      <div class="alert alert-orange">
+        <span>⚠️</span>
+        <div><strong>Sanctions :</strong> 500 € dès septembre 2026 si vous n'avez pas désigné votre PA, puis 1 000 € tous les 3 mois. 15 € par facture non conforme après l'obligation d'émission.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">04</div>
+      <h2>🔄 Le cycle de vie d'une facture</h2>
+      <p>Une facture électronique passe par plusieurs statuts que vous devrez afficher dans votre appli SAV :</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Statut</th>
+            <th>Signification</th>
+            <th>Action à faire</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="badge badge-blue">EMISE</span></td><td>Générée et envoyée à votre PA</td><td>Rien, attendre</td></tr>
+          <tr><td><span class="badge badge-blue">TRANSMISE</span></td><td>PA l'a envoyée au PPF / PA du client</td><td>Rien, attendre</td></tr>
+          <tr><td><span class="badge badge-blue">RECUE</span></td><td>Le destinataire l'a reçue</td><td>Rien, attendre</td></tr>
+          <tr><td><span class="badge badge-green">ACCEPTEE</span></td><td>Client a validé la facture ✅</td><td>Suivre le paiement</td></tr>
+          <tr><td><span class="badge badge-red">REJETEE</span></td><td>Client a refusé ❌</td><td>Émettre un avoir ou corriger</td></tr>
+          <tr><td><span class="badge badge-yellow">LITIGIEUSE</span></td><td>Contestée, en discussion</td><td>Contacter le client</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-number">05</div>
+      <h2>✅ Ce que ça change concrètement pour vous</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4 style="color: var(--red)">❌ Avant (maintenant)</h4>
+          <ul>
+            <li>Facture PDF générée</li>
+            <li>Envoyée par email directement</li>
+            <li>Pas de traçabilité légale</li>
+            <li>Pas de suivi de statut</li>
+            <li>E-reporting manuel ou inexistant</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4 style="color: var(--green)">✅ Après (septembre 2027)</h4>
+          <ul>
+            <li>Facture Factur-X (PDF + XML)</li>
+            <li>Envoyée via Pennylane (PA)</li>
+            <li>Traçabilité complète et légale</li>
+            <li>Suivi des statuts en temps réel</li>
+            <li>E-reporting TVA automatique</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 2 — FEUILLE DE ROUTE
+═══════════════════════════════════════════════════════════ -->
+<div id="roadmap" class="section">
+  <div class="hero">
+    <div class="hero-tag">Section 02 — Planifier</div>
+    <h1>Feuille de route <span class="hl2">CEVA PACA</span><br><span class="hl">2026 → 2027</span></h1>
+    <p class="hero-sub">Le plan d'action complet pour une mise en conformité sereine, étape par étape.</p>
+  </div>
+
+  <div class="content">
+
+    <div class="alert alert-orange">
+      <span>🚨</span>
+      <div><strong>Priorité immédiate :</strong> L'obligation de réception est dans <strong>4 mois (septembre 2026)</strong>. Les phases 1 et 2 ci-dessous doivent être terminées avant cette date.</div>
+    </div>
+
+    <!-- PHASE 1 -->
+    <div class="phase-header">
+      <div class="phase-num">PHASE 1</div>
+      <div class="phase-title">Conformité réception — Maintenant → Août 2026</div>
+      <div class="phase-line"></div>
+      <span class="badge badge-red">URGENT</span>
+    </div>
+
+    <div class="card">
+      <h2>📋 Actions administratives et organisationnelles</h2>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Choisir et s'inscrire à Pennylane comme PA</h4>
+            <p>Créer un compte Pennylane, choisir l'offre adaptée (gratuite ou payante selon le volume), activer la double authentification (2FA) — obligatoire pour l'inscription.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Déclarer Pennylane dans l'annuaire national (AIFE)</h4>
+            <p>Depuis l'interface Pennylane : Facturation électronique → "Enregistrer Pennylane comme PA". Avoir une pièce d'identité valide du représentant légal à portée de main. Cette étape est obligatoire avant septembre 2026.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Collecter les SIRET et PA de vos clients B2B</h4>
+            <p>Mettre à jour votre base clients avec les SIRET complets et identifier sur quelle PA chaque client est inscrit. L'annuaire AIFE permet de le vérifier. À intégrer dans votre collection Firestore <code>clients</code>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h4>Former les équipes concernées</h4>
+            <p>Identifier qui dans l'entreprise gère la facturation. Leur expliquer les nouveaux statuts (ACCEPTEE, REJETEE...) et le nouveau workflow. Une session de 1h suffit avec ce document comme support.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="phase-header">
+      <div class="phase-num">PHASE 2</div>
+      <div class="phase-title">Socle technique — Juin → Septembre 2026</div>
+      <div class="phase-line"></div>
+      <span class="badge badge-orange">IMPORTANT</span>
+    </div>
+
+    <div class="card">
+      <h2>🛠️ Mise en place technique dans l'appli SAV</h2>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Modélisation Firestore — Collections factures et clients</h4>
+            <p>Créer les collections <code>clients</code> (avec SIRET, numéro TVA, PA du destinataire) et <code>factures</code> (avec numéro séquentiel, lignes, statuts, références SAV). Voir le plan Claude Code pour le détail exact.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Firebase Function — Génération Factur-X</h4>
+            <p>Développer la Cloud Function qui prend une facture Firestore en entrée et génère le fichier Factur-X (PDF/A-3 + XML EN 16931). Utiliser la lib <code>facturx</code> via un environnement Python ou la lib Node <code>factur-x</code>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Firebase Function — Intégration API Pennylane</h4>
+            <p>Développer la Cloud Function qui appelle <code>POST /e-invoice-import</code> de Pennylane avec la clé API stockée dans Firebase Secret Manager. Gérer les réponses et stocker l'ID Pennylane dans Firestore.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h4>Webhook Pennylane → Firebase — Suivi des statuts</h4>
+            <p>Configurer Pennylane pour envoyer des webhooks à une Cloud Function HTTPS quand le statut d'une facture change. Mettre à jour Firestore en temps réel. L'UI React se met à jour automatiquement via un listener.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 3 -->
+    <div class="phase-header">
+      <div class="phase-num">PHASE 3</div>
+      <div class="phase-title">UI complète — Octobre 2026 → Juin 2027</div>
+      <div class="phase-line"></div>
+      <span class="badge badge-blue">PLANIFIÉ</span>
+    </div>
+
+    <div class="card">
+      <h2>🖥️ Interface React dans l'appli SAV</h2>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Formulaire de création de facture lié à un dossier SAV</h4>
+            <p>Depuis un dossier SAV existant, permettre la création d'une facture pré-remplie (client, prestations réalisées, montants). Calcul TVA automatique. Validation avant envoi à Pennylane.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Dashboard facturation — liste et statuts</h4>
+            <p>Vue liste de toutes les factures avec filtres (statut, client, période), indicateurs clés (en attente, acceptées, rejetées, encaissées), et accès au PDF Factur-X.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Gestion des rejets et avoirs</h4>
+            <p>Quand une facture est rejetée, proposer la création d'un avoir ou d'une facture corrigée. Workflow de correction avec traçabilité complète.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h4>Archivage et export comptable</h4>
+            <p>Accès à l'historique complet, téléchargement des factures Factur-X, export CSV pour le comptable. Pennylane gère l'archivage légal (10 ans).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 4 -->
+    <div class="phase-header">
+      <div class="phase-num">PHASE 4</div>
+      <div class="phase-title">Go-live émission — Juillet → Septembre 2027</div>
+      <div class="phase-line"></div>
+      <span class="badge badge-green">OBJECTIF FINAL</span>
+    </div>
+
+    <div class="card">
+      <h2>🚀 Mise en production et conformité totale</h2>
+      <ul class="checklist">
+        <li><strong>Tests complets</strong> en environnement sandbox Pennylane (jeux de données réels anonymisés)</li>
+        <li><strong>Audit de conformité</strong> : vérification des mentions légales obligatoires sur chaque facture (SIRET, n° TVA, délais de paiement, pénalités de retard...)</li>
+        <li><strong>Test d'interopérabilité</strong> avec les PA des principaux clients de CEVA PACA</li>
+        <li><strong>Basculement progressif</strong> : commencer par 2-3 clients pilotes avant le déploiement total</li>
+        <li><strong>Monitoring</strong> : alertes Firebase si un webhook Pennylane échoue, si une facture reste bloquée > 48h</li>
+        <li><strong>Documentation interne</strong> : guide utilisateur pour l'équipe, procédure en cas de rejet</li>
+      </ul>
+
+      <div class="alert alert-green" style="margin-top: 1.5rem">
+        <span>✅</span>
+        <div><strong>Résultat attendu :</strong> CEVA PACA émet et reçoit des factures électroniques conformes depuis son appli SAV, avec traçabilité complète, e-reporting automatique et zéro intervention manuelle pour les cas nominaux.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 3 — PLAN CLAUDE CODE
+═══════════════════════════════════════════════════════════ -->
+<div id="code" class="section">
+  <div class="hero">
+    <div class="hero-tag">Section 03 — Implémenter</div>
+    <h1>Plan d'intégration <span class="hl">Claude Code</span><br>React · Firebase · <span class="hl2">Pennylane</span></h1>
+    <p class="hero-sub">Prêt à coller dans Claude Code. Copiez chaque bloc dans l'ordre.</p>
+  </div>
+
+  <div class="content">
+
+    <div class="alert alert-blue">
+      <span>📋</span>
+      <div><strong>Comment utiliser :</strong> Copiez chaque bloc de prompt dans Claude Code dans l'ordre indiqué. Chaque bloc est autonome et s'appuie sur ce qui a été généré par le bloc précédent.</div>
+    </div>
+
+    <!-- PROMPT 0 -->
+    <div class="phase-header">
+      <div class="phase-num">PROMPT 0</div>
+      <div class="phase-title">Contexte global — À donner en premier</div>
+      <div class="phase-line"></div>
+    </div>
+
+    <div class="card">
+      <h2>🎯 Prompt de contexte initial</h2>
+      <p>Copiez ce prompt <strong>en premier</strong> dans Claude Code pour lui donner le contexte complet du projet.</p>
+
+      <div class="code-block">
+        <div class="code-header">
+          <span class="code-lang">PROMPT — Contexte projet</span>
+          <button class="code-copy" onclick="copyCode(this)">Copier</button>
+        </div>
+        <div class="code-body">Je travaille sur une application SAV (après-vente) développée en React.js avec Firebase/Firestore comme backend. L'application gère des dossiers de réparation joaillerie pour CEVA PACA, une PME.
+
+Je dois intégrer la facturation électronique B2B obligatoire (réforme française 2026-2027) en utilisant :
+- Pennylane comme Plateforme Agréée (PA)
+- Format Factur-X (PDF/A-3 + XML EN 16931)
+- Firebase Cloud Functions pour le backend
+- React pour l'interface
+
+Stack technique :
+- Frontend : React.js (hooks, context API)
+- Backend : Firebase Cloud Functions (Node.js 18)
+- Base de données : Firestore
+- Auth : Firebase Auth
+- Storage : Firebase Storage
+- Secrets : Firebase Secret Manager
+- PDP/PA : Pennylane (API REST, clé API stockée en Secret Manager)
+
+Contraintes :
+- L'appli n'a pas encore de module facturation
+- Toutes les factures sont B2B (pas de B2C)
+- Une facture est toujours liée à un dossier SAV existant
+- PME : obligation réception sept 2026, émission sept 2027
+
+Je vais te donner une série de prompts numérotés. Attend que je valide chaque étape avant de passer à la suivante.</div>
+      </div>
+    </div>
+
+    <!-- PROMPT 1 -->
+    <div class="phase-header">
+      <div class="phase-num">PROMPT 1</div>
+      <div class="phase-title">Modélisation Firestore</div>
+      <div class="phase-line"></div>
+    </div>
+
+    <div class="card">
+      <h2>🗄️ Structure de données Firestore</h2>
+
+      <div class="code-block">
+        <div class="code-header">
+          <span class="code-lang">PROMPT 1 — Firestore Schema</span>
+          <button class="code-copy" onclick="copyCode(this)">Copier</button>
+        </div>
+        <div class="code-body">Crée la modélisation Firestore complète pour le module de facturation électronique.
+
+Génère :
+
+1. Un fichier `src/types/facturation.ts` avec tous les types TypeScript :
+   - FactureStatut : enum des statuts (BROUILLON, EMISE, TRANSMISE, RECUE, ACCEPTEE, REJETEE, LITIGIEUSE, ANNULEE)
+   - LigneFacture : { id, description, quantite, prixUnitaireHT, tauxTVA, totalHT, totalTTC }
+   - Facture : { id, numero, dateEmission, dateEcheance, statut, sav_id, client_id, lignes[], totalHT, totalTVA, totalTTC, pennylane_id?, pennylane_statut?, mentions_legales, historique_statuts[] }
+   - ClientFacturation : { id, raisonSociale, siret, numeroTVA, adresse, ville, codePostal, pays, email, pa_destinataire? }
+
+2. Un fichier `src/services/firestoreFacturation.ts` avec :
+   - createFacture(data) → ajoute dans collection "factures"
+   - updateFactureStatut(id, statut, metadata?) → met à jour le statut et ajoute à l'historique
+   - getFacturesBySav(savId) → requête sur sav_id
+   - getFacturesByStatut(statut) → requête filtrée
+   - subscribeToFacture(id, callback) → listener temps réel
+   - getClientFacturation(clientId) → lecture collection "clients_facturation"
+   - upsertClientFacturation(data) → création ou mise à jour client
+
+3. Les règles Firestore Security pour ces collections (fichier firestore.rules partiel)
+
+4. Un fichier `src/utils/factureUtils.ts` avec :
+   - generateNumeroFacture(annee, sequence) → ex: "FAC-2027-00042"
+   - calculerTotaux(lignes[]) → { totalHT, totalTVA, totalTTC }
+   - getMentionsLegales() → string avec toutes les mentions obligatoires CEVA PACA
+
+Conventions : utilise des timestamps Firestore, les montants sont en centimes (integer) pour éviter les flottants.</div>
+      </div>
+    </div>
+
+    <!-- PROMPT 2 -->
+    <div class="phase-header">
+      <div class="phase-num">PROMPT 2</div>
+      <div class="phase-title">Génération Factur-X</div>
+      <div class="phase-line"></div>
+    </div>
+
+    <div class="card">
+      <h2>📄 Cloud Function — Génération Factur-X</h2>
+
+      <div class="code-block">
+        <div class="code-header">
+          <span class="code-lang">PROMPT 2 — Factur-X Generator</span>
+          <button class="code-copy" onclick="copyCode(this)">Copier</button>
+        </div>
+        <div class="code-body">Crée une Firebase Cloud Function Node.js 18 qui génère un fichier Factur-X (profil EN 16931 / Confort) à partir d'une facture Firestore.
+
+Fichier : `functions/src/generateFacturX.ts`
+
+La fonction :
+- Est déclenchée via un appel HTTPS authentifié (Firebase Auth token requis)
+- Prend en paramètre { factureId: string }
+- Lit les données de la facture ET du client depuis Firestore
+- Génère le XML CII (Cross-Industry Invoice) conforme EN 16931 avec tous les champs obligatoires :
+  - BuyerReference, SellerTradeParty, BuyerTradeParty
+  - SIRET dans SpecifiedLegalOrganization
+  - TVA intracommunautaire dans TaxRegistration
+  - Toutes les lignes avec CalculatedAmount, BasisAmount, TaxAmount
+  - Dates au format CCYYMMDD
+- Génère le PDF/A-3 avec le XML embarqué en pièce jointe nommée "factur-x.xml"
+- Utilise `pdf-lib` pour créer le PDF et y embarquer le XML
+- Stocke le fichier final dans Firebase Storage : `factures/{factureId}/facture.pdf`
+- Met à jour Firestore avec l'URL de téléchargement et le statut BROUILLON→PRETE
+- Retourne { success: true, downloadUrl: string, factureId: string }
+
+Gestion d'erreurs :
+- Facture inexistante → 404
+- Client sans SIRET → 422 avec message explicite
+- Erreur génération → 500 avec log structuré
+
+Installe les dépendances nécessaires et fournis le package.json mis à jour.</div>
+      </div>
+    </div>
+
+    <!-- PROMPT 3 -->
+    <div class="phase-header">
+      <div class="phase-num">PROMPT 3</div>
+      <div class="phase-title">Intégration API Pennylane</div>
+      <div class="phase-line"></div>
+    </div>
+
+    <div class="card">
+      <h2>🔌 Cloud Function — Envoi à Pennylane</h2>
+
+      <div class="code-block">
+        <div class="code-header">
+          <span class="code-lang">PROMPT 3 — Pennylane API</span>
+          <button class="code-copy" onclick="copyCode(this)">Copier</button>
+        </div>
+        <div class="code-body">Crée une Firebase Cloud Function qui envoie une facture Factur-X à Pennylane via leur API REST.
+
+Fichier : `functions/src/sendToPennylane.ts`
+
+Specs :
+- Trigger : HTTPS callable (Firebase Auth requis)
+- Paramètre : { factureId: string }
+- La clé API Pennylane est dans Firebase Secret Manager sous le nom "PENNYLANE_API_KEY"
+- Récupère la clé avec `defineSecret("PENNYLANE_API_KEY")`
+
+Flow :
+1. Lire la facture dans Firestore (vérifier statut === "PRETE")
+2. Télécharger le fichier Factur-X depuis Firebase Storage
+3. Appeler POST https://app.pennylane.com/api/v1/e-invoice-import avec :
+   - Header Authorization: Bearer {API_KEY}
+   - Header Content-Type: multipart/form-data
+   - Body : le fichier Factur-X en multipart
+4. En cas de succès (201) :
+   - Stocker pennylane_id dans Firestore
+   - Mettre le statut à EMISE
+   - Logger l'événement dans historique_statuts[]
+5. En cas d'erreur Pennylane :
+   - Logger l'erreur complète (status, body)
+   - Ne pas changer le statut Firestore
+   - Retourner l'erreur au client avec le message Pennylane
+
+Aussi, crée `functions/src/pennylaneWebhook.ts` :
+- Endpoint HTTPS public (pas d'auth Firebase, mais vérification signature HMAC Pennylane)
+- Reçoit les notifications de changement de statut Pennylane
+- Met à jour Firestore en conséquence (TRANSMISE, RECUE, ACCEPTEE, REJETEE...)
+- Ajoute chaque changement dans historique_statuts[]
+- En cas de statut REJETEE, envoie une notification email via Firebase (ou log l'info)</div>
+      </div>
+    </div>
+
+    <!-- PROMPT 4 -->
+    <div class="phase-header">
+      <div class="phase-num">PROMPT 4</div>
+      <div class="phase-title">Interface React</div>
+      <div class="phase-line"></div>
+    </div>
+
+    <div class="card">
+      <h2>🖥️ Composants React</h2>
+
+      <div class="code-block">
+        <div class="code-header">
+          <span class="code-lang">PROMPT 4 — React UI</span>
+          <button class="code-copy" onclick="copyCode(this)">Copier</button>
+        </div>
+        <div class="code-body">Crée le module React de facturation électronique pour l'appli SAV.
+
+Architecture des fichiers à créer :
+src/
+  components/facturation/
+    FactureForm.tsx        — Formulaire création/édition de facture
+    FactureLignes.tsx      — Gestion des lignes de facture (ajout/suppression/calcul)
+    FactureStatutBadge.tsx — Badge coloré selon le statut
+    FactureTimeline.tsx    — Historique des statuts avec timestamps
+    FactureActions.tsx     — Boutons contextuel selon statut (Envoyer, Télécharger, Avoir)
+    FactureCard.tsx        — Card résumé d'une facture
+  pages/facturation/
+    FacturationDashboard.tsx  — Liste toutes les factures avec filtres
+    FactureDetail.tsx         — Détail d'une facture + statuts + actions
+    NouvelleFacture.tsx       — Page de création liée à un dossier SAV
+
+Fonctionnalités détaillées :
+
+FactureForm.tsx :
+- Champs : client (select depuis Firestore), date émission, date échéance, référence SAV
+- Composant FactureLignes intégré
+- Calcul temps réel HT / TVA / TTC
+- Validation : SIRET client obligatoire avant envoi Pennylane
+- Boutons : "Sauvegarder brouillon" et "Générer & Envoyer"
+
+FacturationDashboard.tsx :
+- Tableau avec colonnes : Numéro, Client, Date, Montant TTC, Statut, Actions
+- Filtres : statut (multi-select), client, période (daterange)
+- KPIs en haut : nb factures par statut avec couleurs
+- Listener Firestore temps réel (onSnapshot)
+- Export CSV des factures filtrées
+
+FactureDetail.tsx :
+- Affichage complet de la facture
+- Timeline des statuts (FactureTimeline)
+- Bouton télécharger PDF Factur-X
+- Si REJETEE : bouton "Créer un avoir" ou "Corriger et renvoyer"
+
+Styles : utilise les classes CSS existantes de l'appli (ou Tailwind si déjà présent).
+Utilise les hooks React (useState, useEffect, useCallback) et pas de librairie de state externe.</div>
+      </div>
+    </div>
+
+    <!-- PROMPT 5 -->
+    <div class="phase-header">
+      <div class="phase-num">PROMPT 5</div>
+      <div class="phase-title">Tests et validation</div>
+      <div class="phase-line"></div>
+    </div>
+
+    <div class="card">
+      <h2>🧪 Tests et configuration</h2>
+
+      <div class="code-block">
+        <div class="code-header">
+          <span class="code-lang">PROMPT 5 — Tests & Config</span>
+          <button class="code-copy" onclick="copyCode(this)">Copier</button>
+        </div>
+        <div class="code-body">Crée les tests et la configuration de déploiement pour le module de facturation.
+
+1. Tests unitaires (`functions/src/__tests__/facturation.test.ts`) :
+   - Test generateNumeroFacture() : séquentialité, format, année
+   - Test calculerTotaux() : TVA 20%, 10%, 0%, montants mixtes, centimes
+   - Test validation XML Factur-X : schéma EN 16931, champs obligatoires présents
+   - Test webhook Pennylane : vérification signature HMAC, mapping des statuts
+   - Mock Firebase Admin SDK et Pennylane API avec jest
+
+2. Fichier `.env.local` exemple avec toutes les variables nécessaires :
+   - Variables Firebase (config publique)
+   - PENNYLANE_WEBHOOK_SECRET (pour vérification HMAC)
+   - EMETTEUR_SIRET, EMETTEUR_TVA, EMETTEUR_RAISON_SOCIALE
+   - Coordonnées complètes de l'émetteur (adresse, code postal, ville)
+
+3. Fichier `functions/.env` (pour les Cloud Functions) avec les mêmes variables émetteur
+
+4. Script `scripts/setup-facturation.sh` qui :
+   - Vérifie que Firebase CLI est installé
+   - Déploie uniquement les functions de facturation : generateFacturX, sendToPennylane, pennylaneWebhook
+   - Configure le secret PENNYLANE_API_KEY via `firebase functions:secrets:set`
+   - Affiche l'URL du webhook à configurer dans Pennylane
+
+5. Checklist de validation avant go-live (commentaire dans le script) :
+   - [ ] Clé API Pennylane configurée dans Secret Manager
+   - [ ] URL webhook configurée dans interface Pennylane
+   - [ ] Test envoi facture sandbox réussi
+   - [ ] SIRET émetteur valide dans les variables d'env
+   - [ ] Règles Firestore déployées</div>
+      </div>
+    </div>
+
+    <!-- PROMPT 6 — BONUS -->
+    <div class="phase-header">
+      <div class="phase-num">BONUS</div>
+      <div class="phase-title">Monitoring & alertes</div>
+      <div class="phase-line"></div>
+      <span class="badge badge-green">Optionnel</span>
+    </div>
+
+    <div class="card">
+      <h2>📊 Monitoring production</h2>
+
+      <div class="code-block">
+        <div class="code-header">
+          <span class="code-lang">PROMPT BONUS — Monitoring</span>
+          <button class="code-copy" onclick="copyCode(this)">Copier</button>
+        </div>
+        <div class="code-body">Ajoute un système de monitoring pour le module de facturation en production.
+
+1. Cloud Function `facturationMonitoring.ts` (scheduled, toutes les heures) :
+   - Détecte les factures bloquées en statut EMISE ou TRANSMISE depuis plus de 48h
+   - Détecte les factures REJETEE sans avoir été traitées depuis plus de 24h
+   - Écrit les anomalies dans une collection Firestore "monitoring_alerts"
+   - Log structuré compatible Google Cloud Logging
+
+2. Composant React `FacturationAlerts.tsx` :
+   - S'affiche en haut du dashboard si des alertes existent
+   - Bouton "Marquer comme traité" par alerte
+   - Couleurs selon sévérité (rouge = rejet non traité, orange = bloquée)
+
+3. Dans FacturationDashboard.tsx, ajoute :
+   - Un indicateur de santé global (% factures conformes vs rejetées sur 30 jours)
+   - Un mini-graphique mensuel (barres) : émises / acceptées / rejetées
+   - Utilise recharts si disponible, sinon CSS pur
+
+4. Documente dans un commentaire la stratégie d'archivage :
+   - Pennylane archive 10 ans (légal)
+   - Firebase Storage : conserver les PDF 3 ans minimum côté appli
+   - Politique de purge des anciennes factures Firestore après 5 ans</div>
+      </div>
+    </div>
+
+    <div class="alert alert-green">
+      <span>🎯</span>
+      <div><strong>Ordre d'exécution recommandé :</strong> Prompt 0 → 1 → valider le schema → 2 → tester la génération PDF → 3 → tester avec sandbox Pennylane → 4 → intégration UI → 5 → tests → Bonus en production.</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer-info">CEVA PACA — Module Facturation Électronique — Généré Mai 2026</div>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const idx = ['vulga','roadmap','code'].indexOf(id);
+    document.querySelectorAll('.nav-tab')[idx].classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function copyCode(btn) {
+    const code = btn.closest('.code-block').querySelector('.code-body').textContent;
+    navigator.clipboard.writeText(code.trim()).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copié ✓';
+      btn.style.color = 'var(--accent2)';
+      btn.style.borderColor = 'var(--accent2)';
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.style.color = '';
+        btn.style.borderColor = '';
+      }, 2000);
+    });
+  }
+</script>
+</body>
+</html>
